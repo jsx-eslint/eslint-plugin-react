@@ -157,6 +157,22 @@ ruleTester.run('jsx-first-prop-new-line', rule, {
       `,
       options: ['multiprop'],
     },
+    {
+      code: `
+        <Foo
+        />
+      `,
+      options: ['multiprop'],
+    },
+    {
+      code: `
+        <div
+        >
+          text
+        </div>
+      `,
+      options: ['multiprop'],
+    },
   ]),
 
   invalid: parsers.all([
