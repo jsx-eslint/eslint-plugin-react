@@ -68,6 +68,28 @@ eslintTester.run('no-unused-state', rule, {
     },
     {
       code: `
+        var EmptyGetInitialStateTest = createReactClass({
+          getInitialState: function() {},
+          render: function() {
+            return <SomeComponent />;
+          }
+        });
+      `,
+    },
+    {
+      code: `
+        var GetInitialStateWithoutValueTest = createReactClass({
+          getInitialState: function() {
+            return;
+          },
+          render: function() {
+            return <SomeComponent />;
+          }
+        });
+      `,
+    },
+    {
+      code: `
         var ComputedKeyFromVariableTest = createReactClass({
           getInitialState: function() {
             return { [foo]: 0 };
