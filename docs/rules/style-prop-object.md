@@ -53,6 +53,15 @@ const styles = { height: '100px' };
 React.createElement("div", { style: styles });
 ```
 
+### A note on performance
+
+This rule only checks that the value is an object; it does not check where the object comes from.
+An inline object literal, such as `style={{ color: "red" }}`, creates a new object on every render.
+When the element is a component that skips re-rendering for unchanged props (`React.memo`, `PureComponent`, or `shouldComponentUpdate` with a shallow comparison), the new object makes its `style` prop look changed every time, so the component re-renders anyway.
+
+For styles that do not depend on props or state, define the object once outside the component, as in the `const styles = ...` examples above.
+For styles that do, memoize the object, for example with `useMemo`.
+
 ## Rule Options
 
 ```js
