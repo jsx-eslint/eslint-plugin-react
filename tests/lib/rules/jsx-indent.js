@@ -3188,7 +3188,18 @@ const Component = () => (
         }
       `,
       options: [2],
-      errors: [{ messageId: 'wrongIndent', line: 3 }],
+      errors: [
+        {
+          messageId: 'wrongIndent',
+          data: {
+            needed: 10,
+            type: 'space',
+            characters: 'characters',
+            gotten: 14,
+          },
+          line: 3,
+        },
+      ],
     },
     semver.satisfies(eslintVersion, '> 4') ? {
       code: `

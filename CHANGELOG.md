@@ -65,7 +65,7 @@ This change log adheres to standards from [Keep a CHANGELOG](https://keepachange
 * [`static-property-placement`]: do not report a type-annotated `props` instance field as `propTypes` (@ljharb)
 * [`static-property-placement`]: do not report a type-annotated `context` instance field as `contextTypes` ([#4060][] @b84330808)
 * [`jsx-fragments`]: only treat a destructured `Fragment` as a fragment, not other components destructured from React ([#4062][] @nk-batman21)
-* [`jsx-indent`]: do not report a multiline `return` whose last line is not a closing line ([#3238][] @TyronXBL)
+* [`jsx-indent`]: do not report a multiline `return` whose last line is not a closing line ([#4094][] @TyronXBL)
 
 ### Changed
 * [`react-in-jsx-scope`], [`jsx-uses-react`]: automatically disable when React >= 19 is detected ([#XXXX][] @jonkoops)
@@ -82,6 +82,7 @@ This change log adheres to standards from [Keep a CHANGELOG](https://keepachange
 * [Refactor] `function-component-definition`/`jsx-no-constructed-context-values`: add `resolveVariable` util, and use it (@ljharb)
 * [Perf] `usedPropTypes`: copy a scope's prop variables only on its first write (@ljharb)
 
+[#4094]: https://github.com/jsx-eslint/eslint-plugin-react/pull/4094
 [#4064]: https://github.com/jsx-eslint/eslint-plugin-react/pull/4064
 [#4062]: https://github.com/jsx-eslint/eslint-plugin-react/pull/4062
 [#4061]: https://github.com/jsx-eslint/eslint-plugin-react/pull/4061
@@ -122,7 +123,6 @@ This change log adheres to standards from [Keep a CHANGELOG](https://keepachange
 [#3877]: https://github.com/jsx-eslint/eslint-plugin-react/pull/3877
 [#3729]: https://github.com/jsx-eslint/eslint-plugin-react/pull/3729
 [#3441]: https://github.com/jsx-eslint/eslint-plugin-react/pull/3441
-[#3238]: https://github.com/jsx-eslint/eslint-plugin-react/issues/3238
 
 ## [7.37.5] - 2025.04.03
 
