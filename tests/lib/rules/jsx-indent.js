@@ -1229,6 +1229,48 @@ const Component = () => (
       `,
       options: [2],
     },
+    {
+      code: `
+        class Foo extends React.Component {
+          render() {
+            const { a, b } = this.props;
+
+            return <Bar
+              a={a}
+              b={b} />;
+          }
+        }
+      `,
+      options: [2],
+    },
+    {
+      code: `
+        class Foo extends React.Component {
+          render() {
+            const { a, b } = this.props;
+
+            return <Bar
+              a={a}
+              b={b}></Bar>;
+          }
+        }
+      `,
+      options: [2],
+    },
+    {
+      code: `
+        class Foo extends React.Component {
+          render() {
+            const { a, b } = this.props;
+
+            return (<Bar
+              a={a}
+              b={b} />);
+          }
+        }
+      `,
+      options: [2],
+    },
   ]),
 
   invalid: parsers.all([].concat(
@@ -3127,6 +3169,35 @@ const Component = () => (
             characters: 'characters',
             gotten: 8,
           },
+        },
+      ],
+    },
+    {
+      code: `
+        function Foo({ a }) {
+          return <Bar
+            a={a}
+              />;
+        }
+      `,
+      output: `
+        function Foo({ a }) {
+          return <Bar
+            a={a}
+          />;
+        }
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndent',
+          data: {
+            needed: 10,
+            type: 'space',
+            characters: 'characters',
+            gotten: 14,
+          },
+          line: 3,
         },
       ],
     },
