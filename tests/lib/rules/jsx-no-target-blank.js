@@ -29,6 +29,7 @@ const parserOptions = {
 const ruleTester = new RuleTester({ parserOptions });
 const defaultErrors = [{ messageId: 'noTargetBlankWithoutNoreferrer' }];
 const allowReferrerErrors = [{ messageId: 'noTargetBlankWithoutNoopener' }];
+const requireNoopenerErrors = [{ messageId: 'noTargetBlankWithoutNoopenerNoreferrer' }];
 
 ruleTester.run('jsx-no-target-blank', rule, {
   valid: parsers.all([
@@ -114,6 +115,26 @@ ruleTester.run('jsx-no-target-blank', rule, {
     {
       code: '<a href="foobar" target="_blank" rel="noreferrer"></a>',
       options: [{ allowReferrer: true }],
+    },
+    {
+      code: '<a href="foobar" target="_blank" rel="noopener noreferrer"></a>',
+      options: [{ requireNoopener: true }],
+    },
+    {
+      code: '<a href="foobar" target="_blank" rel="noreferrer noopener"></a>',
+      options: [{ requireNoopener: true }],
+    },
+    {
+      code: '<a href={"foobar"} target={"_blank"} rel={"noopener noreferrer"}></a>',
+      options: [{ requireNoopener: true }],
+    },
+    {
+      code: '<a href="foobar" target="_blank" rel="noopener"></a>',
+      options: [{ allowReferrer: true, requireNoopener: true }],
+    },
+    {
+      code: '<form action="https://example.com" target="_blank" rel="noopener noreferrer"></form>',
+      options: [{ forms: true, requireNoopener: true }],
     },
     {
       code: '<a target={3} />',
@@ -297,6 +318,77 @@ ruleTester.run('jsx-no-target-blank', rule, {
       output: '<a href="https://example.com/20" target="_blank" rel="noopener"></a>',
       options: [{ allowReferrer: true }],
       errors: allowReferrerErrors,
+    },
+    {
+      code: '<a target="_blank" rel="nofollow" href="https://example.com/20"></a>',
+      output: '<a target="_blank" rel="nofollow noopener" href="https://example.com/20"></a>',
+      options: [{ allowReferrer: true }],
+      errors: allowReferrerErrors,
+    },
+    {
+      code: '<a target="_blank" rel="nofollow" href="https://example.com/20"></a>',
+      output: '<a target="_blank" rel="nofollow noopener" href="https://example.com/20"></a>',
+      options: [{ allowReferrer: true, requireNoopener: true }],
+      errors: allowReferrerErrors,
+    },
+    {
+      code: '<a target="_blank" rel="nofollow noreferrer" href="https://example.com/20"></a>',
+      output: '<a target="_blank" rel="nofollow noopener noreferrer" href="https://example.com/20"></a>',
+      options: [{ allowReferrer: true, requireNoopener: true }],
+      errors: allowReferrerErrors,
+    },
+    {
+      code: '<a target="_blank" href="https://example.com/require-noopener"></a>',
+      output: '<a target="_blank" href="https://example.com/require-noopener" rel="noopener noreferrer"></a>',
+      options: [{ requireNoopener: true }],
+      errors: requireNoopenerErrors,
+    },
+    {
+      code: '<a target="_blank" rel="noreferrer" href="https://example.com/require-noopener"></a>',
+      output: '<a target="_blank" rel="noopener noreferrer" href="https://example.com/require-noopener"></a>',
+      options: [{ requireNoopener: true }],
+      errors: requireNoopenerErrors,
+    },
+    {
+      code: '<a target="_blank" rel="noopener" href="https://example.com/require-noopener"></a>',
+      output: '<a target="_blank" rel="noopener noreferrer" href="https://example.com/require-noopener"></a>',
+      options: [{ requireNoopener: true }],
+      errors: requireNoopenerErrors,
+    },
+    {
+      code: '<a target="_blank" rel="" href="https://example.com/require-noopener"></a>',
+      output: '<a target="_blank" rel="noopener noreferrer" href="https://example.com/require-noopener"></a>',
+      options: [{ requireNoopener: true }],
+      errors: requireNoopenerErrors,
+    },
+    {
+      code: '<a target="_blank" rel={"noreferrer"} href="https://example.com/require-noopener"></a>',
+      output: '<a target="_blank" rel={"noopener noreferrer"} href="https://example.com/require-noopener"></a>',
+      options: [{ requireNoopener: true }],
+      errors: requireNoopenerErrors,
+    },
+    {
+      code: '<a target="_blank" rel={0} href="https://example.com/require-noopener"></a>',
+      output: '<a target="_blank" rel="noopener noreferrer" href="https://example.com/require-noopener"></a>',
+      options: [{ requireNoopener: true }],
+      errors: requireNoopenerErrors,
+    },
+    {
+      code: '<a target="_blank" rel="noopenernoreferrer" href="https://example.com/require-noopener"></a>',
+      output: '<a target="_blank" rel="noopener noreferrer" href="https://example.com/require-noopener"></a>',
+      options: [{ requireNoopener: true }],
+      errors: requireNoopenerErrors,
+    },
+    {
+      code: '<a target="_blank" href="https://example.com/require-noopener"></a>',
+      output: '<a target="_blank" href="https://example.com/require-noopener" rel="noopener"></a>',
+      options: [{ allowReferrer: true, requireNoopener: true }],
+      errors: allowReferrerErrors,
+    },
+    {
+      code: '<form method="POST" action="https://example.com" rel="noreferrer" target="_blank"></form>',
+      options: [{ forms: true, requireNoopener: true }],
+      errors: requireNoopenerErrors,
     },
     {
       code: '<a target="_blank" href={ dynamicLink }></a>',
