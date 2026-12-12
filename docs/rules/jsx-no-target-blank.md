@@ -56,7 +56,7 @@ var Hello = <a target="_blank" rel="noopener noreferrer" href="https://example.c
 var Hello = <a target="_blank" rel="noreferrer noopener" href="https://example.com"></a>
 ```
 
-When `allowReferrer` is also `true`, `noreferrer` is not required, so `rel="noopener"` remains sufficient.
+When `allowReferrer` is also `true`, `noreferrer` is not required, so `rel="noopener"` remains sufficient. In that configuration the autofix adds only a missing `noopener`; it does not add `noreferrer`, although an existing `noreferrer` is preserved.
 
 ### `enforceDynamicLinks`
 

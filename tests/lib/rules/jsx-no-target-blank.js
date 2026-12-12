@@ -320,6 +320,24 @@ ruleTester.run('jsx-no-target-blank', rule, {
       errors: allowReferrerErrors,
     },
     {
+      code: '<a target="_blank" rel="nofollow" href="https://example.com/20"></a>',
+      output: '<a target="_blank" rel="nofollow noopener" href="https://example.com/20"></a>',
+      options: [{ allowReferrer: true }],
+      errors: allowReferrerErrors,
+    },
+    {
+      code: '<a target="_blank" rel="nofollow" href="https://example.com/20"></a>',
+      output: '<a target="_blank" rel="nofollow noopener" href="https://example.com/20"></a>',
+      options: [{ allowReferrer: true, requireNoopener: true }],
+      errors: allowReferrerErrors,
+    },
+    {
+      code: '<a target="_blank" rel="nofollow noreferrer" href="https://example.com/20"></a>',
+      output: '<a target="_blank" rel="nofollow noopener noreferrer" href="https://example.com/20"></a>',
+      options: [{ allowReferrer: true, requireNoopener: true }],
+      errors: allowReferrerErrors,
+    },
+    {
       code: '<a target="_blank" href="https://example.com/require-noopener"></a>',
       output: '<a target="_blank" href="https://example.com/require-noopener" rel="noopener noreferrer"></a>',
       options: [{ requireNoopener: true }],
