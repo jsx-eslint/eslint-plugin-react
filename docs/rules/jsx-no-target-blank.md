@@ -21,6 +21,7 @@ This rule aims to prevent user generated link hrefs and form actions from creati
 ...
 "react/jsx-no-target-blank": [<enabled>, {
   "allowReferrer": <allow-referrer>,
+  "requireNoopener": <require-noopener>,
   "enforceDynamicLinks": <enforce>,
   "warnOnSpreadAttributes": <warn>,
   "links": <boolean>,
@@ -31,10 +32,31 @@ This rule aims to prevent user generated link hrefs and form actions from creati
 
 - `enabled`: for enabling the rule.
 - `allowReferrer`: optional boolean. If `true` does not require `noreferrer` (i. e. `noopener` alone is enough, this leaves IE vulnerable). Defaults to `false`.
+- `requireNoopener`: optional boolean. If `true`, requires an explicit `noopener` keyword even when `noreferrer` is present. The autofix adds any missing keywords. Defaults to `false`.
 - `enforceDynamicLinks`: optional string, `'always'` or `'never'`.
 - `warnOnSpreadAttributes`: optional boolean. Defaults to `false`.
 - `links`: prevent usage of unsafe `target='_blank'` inside links, defaults to `true`.
 - `forms`: prevent usage of unsafe `target='_blank'` inside forms, defaults to `false`.
+
+### `requireNoopener`
+
+Although `noreferrer` implies `noopener` in modern browsers, some security scanners and older browser support policies require both keywords to be explicit. Set `requireNoopener` to `true` to require `noopener` in addition to `noreferrer`.
+
+Examples of **incorrect** code for this rule, when configured with `{ "requireNoopener": true }`:
+
+```jsx
+var Hello = <a target="_blank" rel="noreferrer" href="https://example.com"></a>
+var Hello = <a target="_blank" rel="noopener" href="https://example.com"></a>
+```
+
+Examples of **correct** code for this rule, when configured with `{ "requireNoopener": true }`:
+
+```jsx
+var Hello = <a target="_blank" rel="noopener noreferrer" href="https://example.com"></a>
+var Hello = <a target="_blank" rel="noreferrer noopener" href="https://example.com"></a>
+```
+
+When `allowReferrer` is also `true`, `noreferrer` is not required, so `rel="noopener"` remains sufficient.
 
 ### `enforceDynamicLinks`
 
