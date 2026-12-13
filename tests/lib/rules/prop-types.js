@@ -3338,6 +3338,35 @@ ruleTester.run('prop-types', rule, {
       features: ['ts', 'no-babel'],
     },
     {
+      // issue: https://github.com/jsx-eslint/eslint-plugin-react/issues/3625
+      code: `
+        import React from 'react';
+        type FC<P = {}> = React.FC<P> & {
+          layout?: (page: React.ReactNode) => React.JSX.Element
+        };
+        interface PersonProps {
+            username: string;
+        }
+        const Person: FC<PersonProps> = (props) => (
+            <div>{props.username}</div>
+        );
+      `,
+      features: ['ts', 'no-babel'],
+    },
+    {
+      code: `
+        import { FunctionComponent } from 'react';
+        export type Component<Props> = FunctionComponent<Props>;
+        type PersonProps = {
+            username: string;
+        }
+        const Person: Component<PersonProps> = ({ username }) => (
+            <div>{username}</div>
+        );
+      `,
+      features: ['ts', 'no-babel'],
+    },
+    {
       // issue: https://github.com/jsx-eslint/eslint-plugin-react/issues/2786
       code: `
         import React from 'react';
@@ -9106,6 +9135,28 @@ ruleTester.run('prop-types', rule, {
         }
         const Person: X<PersonProps> = (props): React.ReactElement => (
             <div>{props.nonExistent}</div>
+        );
+      `,
+      errors: [
+        {
+          messageId: 'missingPropType',
+          data: { name: 'nonExistent' },
+        },
+      ],
+      features: ['ts', 'no-babel'],
+    },
+    {
+      // issue: https://github.com/jsx-eslint/eslint-plugin-react/issues/3625
+      code: `
+        import React from 'react';
+        type FC<P = {}> = React.FC<P> & {
+          layout?: (page: React.ReactNode) => React.JSX.Element
+        };
+        interface PersonProps {
+            username: string;
+        }
+        const Person: FC<PersonProps> = (props) => (
+            <div>{props.username}{props.nonExistent}</div>
         );
       `,
       errors: [
