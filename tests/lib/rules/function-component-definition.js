@@ -445,6 +445,74 @@ ruleTester.run('function-component-definition', rule, {
         }
       `,
     },
+    // https://github.com/jsx-eslint/eslint-plugin-react/issues/2781
+    // a function that uses its own `this`, `arguments` or `new.target` can not be an arrow function
+    {
+      code: `
+        function Hello(props) {
+          return <div>{this.x}</div>;
+        }
+      `,
+      options: [{ namedComponents: 'arrow-function' }],
+    },
+    {
+      code: `
+        var Hello = function(props) {
+          return <div>{this.x}</div>;
+        };
+      `,
+      options: [{ namedComponents: 'arrow-function' }],
+    },
+    {
+      code: `
+        function Hello(props) {
+          const getX = () => this.x;
+          return <div>{getX()}</div>;
+        }
+      `,
+      options: [{ namedComponents: 'arrow-function' }],
+    },
+    {
+      code: 'function Hello(props = this.x) { return <div/> }',
+      options: [{ namedComponents: 'arrow-function' }],
+    },
+    {
+      code: 'function Hello() { return <this.X/> }',
+      options: [{ namedComponents: 'arrow-function' }],
+    },
+    {
+      code: 'function Hello(props) { return <div>{arguments[0]}</div> }',
+      options: [{ namedComponents: 'arrow-function' }],
+    },
+    {
+      code: 'function Hello(props) { if (new.target) { return null; } return <div/> }',
+      options: [{ namedComponents: 'arrow-function' }],
+    },
+    {
+      code: 'Foo.prototype.Bar = function () { return this.x ? <div /> : null; }',
+      options: [{ unnamedComponents: 'arrow-function' }],
+    },
+    {
+      code: 'function Hello(props = arguments[1]) { return <div/> }',
+      options: [{ namedComponents: 'arrow-function' }],
+    },
+    {
+      code: 'function Hello(this: Foo) { return <div/> }',
+      options: [{ namedComponents: 'arrow-function' }],
+      features: ['types', 'no-babel-old'],
+    },
+    {
+      code: `
+        function Hello(props) {
+          class Inner {
+            [this.x] = 1;
+          }
+          return <div><Inner /></div>;
+        }
+      `,
+      options: [{ namedComponents: 'arrow-function' }],
+      features: ['class fields', 'no-ts-old'],
+    },
   ]),
 
   invalid: parsers.all([
@@ -1665,6 +1733,84 @@ ruleTester.run('function-component-definition', rule, {
       `,
       options: [{ namedComponents: ['function-declaration'] }],
       errors: [{ messageId: 'function-declaration' }],
+    },
+    // https://github.com/jsx-eslint/eslint-plugin-react/issues/2781
+    // `this` in a nested function or class field does not belong to the component
+    {
+      code: `
+        function Hello(props) {
+          function helper() {
+            return this.x;
+          }
+          return <div>{helper()}</div>;
+        }
+      `,
+      output: `
+        const Hello = (props) => {
+          function helper() {
+            return this.x;
+          }
+          return <div>{helper()}</div>;
+        }
+      `,
+      options: [{ namedComponents: 'arrow-function' }],
+      errors: [{ messageId: 'arrow-function' }],
+    },
+    {
+      code: `
+        function Hello(props) {
+          class Inner {
+            x = this.props;
+          }
+          return <div><Inner /></div>;
+        }
+      `,
+      output: `
+        const Hello = (props) => {
+          class Inner {
+            x = this.props;
+          }
+          return <div><Inner /></div>;
+        }
+      `,
+      options: [{ namedComponents: 'arrow-function' }],
+      errors: [{ messageId: 'arrow-function' }],
+      features: ['class fields'],
+    },
+    {
+      code: `
+        function Hello(props) {
+          function helper(x = arguments[1]) {
+            return x;
+          }
+          return <div>{helper()}</div>;
+        }
+      `,
+      output: `
+        const Hello = (props) => {
+          function helper(x = arguments[1]) {
+            return x;
+          }
+          return <div>{helper()}</div>;
+        }
+      `,
+      options: [{ namedComponents: 'arrow-function' }],
+      errors: [{ messageId: 'arrow-function' }],
+    },
+    // a function that uses its own `this` can not be an arrow function, so the next type of the array is used
+    {
+      code: `
+        function Hello(props) {
+          return <div>{this.x}</div>;
+        }
+      `,
+      output: `
+        const Hello = function(props) {
+          return <div>{this.x}</div>;
+        }
+      `,
+      options: [{ namedComponents: ['arrow-function', 'function-expression'] }],
+      errors: [{ messageId: 'function-expression' }],
     },
   ]),
 });

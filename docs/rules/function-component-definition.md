@@ -48,6 +48,8 @@ The second property is `"unnamedComponents"` that can be either `"function-expre
 ...
 ```
 
+A function that uses its own `this`, `arguments`, or `new.target` can not be an arrow function, so `"arrow-function"` is not enforced for it. If other types are also configured, the first of those is enforced instead.
+
 Examples of **incorrect** code for this rule:
 
 ```jsx
