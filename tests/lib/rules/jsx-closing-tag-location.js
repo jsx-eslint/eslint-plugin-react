@@ -208,5 +208,58 @@ ruleTester.run('jsx-closing-tag-location', rule, {
       errors: [{ messageId: 'alignWithOpening' }],
       options: ['line-aligned'],
     },
+    {
+      code: `
+        <App>
+          foo </App>
+      `,
+      output: null,
+      errors: [{ messageId: 'onOwnLine' }],
+    },
+    {
+      code: `
+        <App>
+          foo\t</App>
+      `,
+      output: null,
+      errors: [{ messageId: 'onOwnLine' }],
+    },
+    {
+      code: `
+        <App>
+          foo\u00a0</App>
+      `,
+      output: null,
+      errors: [{ messageId: 'onOwnLine' }],
+    },
+    {
+      code: `
+        <App>
+          <Foo /> </App>
+      `,
+      output: null,
+      errors: [{ messageId: 'onOwnLine' }],
+    },
+    {
+      code: `
+        <>
+          foo </>
+      `,
+      features: ['fragment', 'no-ts-old'], // TODO: FIXME: remove no-ts-old and fix
+      output: null,
+      errors: [{ messageId: 'onOwnLine' }],
+    },
+    {
+      code: `
+        <App>
+          foo{' '}</App>
+      `,
+      output: `
+        <App>
+          foo{' '}
+        </App>
+      `,
+      errors: [{ messageId: 'onOwnLine' }],
+    },
   ]),
 });
