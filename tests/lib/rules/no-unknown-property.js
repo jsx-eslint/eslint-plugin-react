@@ -79,6 +79,8 @@ ruleTester.run('no-unknown-property', rule, {
     { code: '<link rel="preload" as="image" href="someHref" imageSrcSet="someImageSrcSet" imageSizes="someImageSizes" />' },
     { code: '<object onLoad={bar} />' },
     { code: '<body onLoad={bar} />' },
+    { code: '<svg><image onLoad={bar} onError={foo} /></svg>' },
+    { code: '<svg><g>{images.map((href) => <image href={href} onLoad={bar} />)}</g></svg>' },
     { code: '<video allowFullScreen webkitAllowFullScreen mozAllowFullScreen />' },
     { code: '<iframe allowFullScreen webkitAllowFullScreen mozAllowFullScreen />' },
     { code: '<table border="1" />' },
@@ -544,6 +546,32 @@ ruleTester.run('no-unknown-property', rule, {
             name: 'onLoad',
             tagName: 'div',
             allowedTags: 'script, img, link, picture, iframe, object, source, body',
+          },
+        },
+      ],
+    },
+    {
+      code: '<image onLoad={this.load} />',
+      errors: [
+        {
+          messageId: 'invalidPropOnTag',
+          data: {
+            name: 'onLoad',
+            tagName: 'image',
+            allowedTags: 'script, img, link, picture, iframe, object, source, body',
+          },
+        },
+      ],
+    },
+    {
+      code: '<svg><foreignObject><image onError={this.error} /></foreignObject></svg>',
+      errors: [
+        {
+          messageId: 'invalidPropOnTag',
+          data: {
+            name: 'onError',
+            tagName: 'image',
+            allowedTags: 'audio, video, img, link, source, script, picture, iframe',
           },
         },
       ],
