@@ -1229,9 +1229,130 @@ const Component = () => (
       `,
       options: [2],
     },
+    {
+      code: `
+        <div>
+          { condition
+            ? <div>
+                <div> something </div>
+              </div>
+            : <div>
+                <div> something </div>
+              </div>
+          }
+
+          { condition
+              ? <div>
+                  <div> something </div>
+                </div>
+              : <div>
+                  <div> something </div>
+                </div>
+          }
+
+          {
+            condition
+            ? <div>
+                <div> something </div>
+              </div>
+            : <div>
+                <div> something </div>
+              </div>
+          }
+
+          {
+            condition
+              ? <div>
+                  <div> something </div>
+                </div>
+              : <div>
+                  <div> something </div>
+                </div>
+          }
+        </div>
+      `,
+      options: [2],
+    },
+    {
+      code: `
+        <div>
+          {foo
+            ? <>
+                text
+                {bar}
+              </>
+            : <span>
+                baz
+              </span>}
+        </div>
+      `,
+      features: ['fragment'],
+      options: [2],
+    },
+    {
+      code: `
+        <div>
+          {foo
+            ? <div>
+              <span />
+            </div>
+            : <div>
+              bar
+            </div>}
+        </div>
+      `,
+      options: [2],
+    },
   ]),
 
   invalid: parsers.all([].concat(
+    {
+      code: `
+        <div>
+          {foo
+            ? <div>
+                 <span />
+              </div>
+            : <div>
+                 bar
+              </div>}
+        </div>
+      `,
+      output: `
+        <div>
+          {foo
+            ? <div>
+              <span />
+              </div>
+            : <div>
+              bar
+              </div>}
+        </div>
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndent',
+          line: 5,
+          data: {
+            needed: 14,
+            type: 'space',
+            characters: 'characters',
+            gotten: 17,
+          },
+        },
+        {
+          messageId: 'wrongIndent',
+          line: 7,
+          data: {
+            needed: 14,
+            type: 'space',
+            characters: 'characters',
+            gotten: 17,
+          },
+        },
+      ],
+    },
     {
       code: `
         <div>
