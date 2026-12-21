@@ -482,6 +482,11 @@ ruleTester.run('jsx-curly-brace-presence', rule, {
     },
     {
       code: `<App horror=<div /> />`,
+      options: [{ propElementValues: 'never' }],
+      features: ['no-ts'],
+    },
+    {
+      code: `<App horror=<div /> />`,
       options: [{ propElementValues: 'ignore' }],
       features: ['no-ts'],
     },
