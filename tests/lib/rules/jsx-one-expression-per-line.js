@@ -1067,6 +1067,53 @@ baz
       parserOptions,
     },
     {
+      // The text is fixed first, so it must keep its trailing space for the next pass
+      code: `
+        <App>foo {"bar"}</App>
+      `,
+      output: `
+        <App>
+foo {"bar"}</App>
+      `,
+      errors: [
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: 'foo ' },
+        },
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: '{"bar"}' },
+        },
+      ],
+      parserOptions,
+    },
+    {
+      code: `
+        <App>foo <b>bar</b></App>
+      `,
+      output: `
+        <App>
+foo <b>
+bar
+</b></App>
+      `,
+      errors: [
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: 'foo ' },
+        },
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: 'b' },
+        },
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: 'bar' },
+        },
+      ],
+      parserOptions,
+    },
+    {
     // Would be nice to handle in one pass, but multipass works fine.
       code: `
         <App>
