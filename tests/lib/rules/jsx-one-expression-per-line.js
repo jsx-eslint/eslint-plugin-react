@@ -206,6 +206,23 @@ ruleTester.run('jsx-one-expression-per-line', rule, {
     },
     {
       code: `
+        <Styled.PasswordInstructions errored={!!formErrors.userPassword}>
+          Passwords must be at least 8 characters long and can&apos;t be
+          things like <em>password</em>, <em>123456</em> or <em>abcdef</em>.
+        </Styled.PasswordInstructions>
+      `,
+      options: [{ ignoreElements: ['em'] }],
+    },
+    {
+      code: '<p>Hello <em>world</em>!</p>',
+      options: [{ allow: 'non-jsx', ignoreElements: ['em'] }],
+    },
+    {
+      code: '<p>Hello <em>world</em>!</p>',
+      options: [{ ignoreElements: ['p', 'em'] }],
+    },
+    {
+      code: `
         <App>
           Hello {name} there!
         </App>`,
@@ -1632,6 +1649,57 @@ Go to page 2
         {
           messageId: 'moveToNewLine',
           data: { descriptor: 'Go to page 2' },
+        },
+      ],
+      parserOptions,
+    },
+    {
+      code: `
+        <p>
+          Hello <em>world</em> <Foo />
+        </p>
+      `,
+      output: `
+        <p>
+          Hello 
+{' '}
+<em>world</em> 
+{' '}
+<Foo />
+        </p>
+      `,
+      options: [{ ignoreElements: ['em'] }],
+      errors: [
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: 'em' },
+        },
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: 'Foo' },
+        },
+      ],
+      parserOptions,
+    },
+    {
+      code: '<p>Hello <em>world</em>!</p>',
+      output: `<p>
+Hello<em>world</em>
+!
+</p>`,
+      options: [{ ignoreElements: ['em'] }],
+      errors: [
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: 'Hello ' },
+        },
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: 'em' },
+        },
+        {
+          messageId: 'moveToNewLine',
+          data: { descriptor: '!' },
         },
       ],
       parserOptions,

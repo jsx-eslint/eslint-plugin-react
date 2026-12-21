@@ -112,7 +112,7 @@ Examples of **correct** code for this rule:
 
 ```js
 ...
-"react/jsx-one-expression-per-line": [<enabled>, { "allow": "none"|"literal"|"single-child" }]
+"react/jsx-one-expression-per-line": [<enabled>, { "allow": "none"|"literal"|"single-child"|"non-jsx", "ignoreElements": [] }]
 ...
 ```
 
@@ -142,4 +142,16 @@ Examples of **correct** code for this rule, when configured as `"non-jsx"`:
 <App>Hello {someVariable}</App>
 
 <App>Hello {<Hello />} there!</App>
+```
+
+### `ignoreElements`
+
+Defaults to `[]`. An array of JSX element names to allow inline on a line with text or other ignored elements.
+
+Examples of **correct** code for this rule, when configured with `ignoreElements: ["em"]`:
+
+```jsx
+<p>
+  Words like <em>password</em> can stay inline.
+</p>
 ```
