@@ -140,7 +140,7 @@ ruleTester.run('no-unknown-property', rule, {
     { code: '<script crossOrigin noModule />' },
     { code: '<audio crossOrigin />' },
     { code: '<svg focusable><image crossOrigin /></svg>' },
-    { code: '<details onToggle={this.onToggle}>Some details</details>' },
+    { code: '<details onToggle={this.onToggle} onToggleCapture={this.onToggleCapture}>Some details</details>' },
     { code: '<path fill="pink" d="M 10,30 A 20,20 0,0,1 50,30 A 20,20 0,0,1 90,30 Q 90,60 50,90 Q 10,60 10,30 z"></path>' },
     { code: '<line fill="pink" x1="0" y1="80" x2="100" y2="20"></line>' },
     { code: '<svg transform-origin="center"><g transform-origin="center"><circle transform-origin="center" /><ellipse transform-origin="center" /><path transform-origin="center" /><polygon transform-origin="center" /><text transform-origin="center" /><use transform-origin="center" /></g></svg>' },
@@ -202,7 +202,7 @@ ruleTester.run('no-unknown-property', rule, {
         <div>
           <button popoverTarget="my-popover" popoverTargetAction="toggle">Open Popover</button>
 
-          <div id="my-popover" onBeforeToggle={this.onBeforeToggle} popover>Greetings, one and all!</div>
+          <div id="my-popover" onBeforeToggle={this.onBeforeToggle} onBeforeToggleCapture={this.onBeforeToggleCapture} popover>Greetings, one and all!</div>
         </div>
       `,
     },
