@@ -38,6 +38,14 @@ When to allow a JSX filename extension. By default all files may have a JSX exte
 }
 ```
 
+Files without JSX are only reported if their extension is listed in `extensions`, which is just `.jsx` by default. To also report `.tsx` files that do not contain JSX, add `.tsx` to `extensions`:
+
+```js
+"rules": {
+  "react/jsx-filename-extension": [1, { "allow": "as-needed", "extensions": [".jsx", ".tsx"] }]
+}
+```
+
 ### `extensions` (default: `[".jsx"]`)
 
 The set of allowed extensions is configurable. By default '.jsx' is allowed. If you wanted to allow both '.jsx' and '.js', the configuration would be:
