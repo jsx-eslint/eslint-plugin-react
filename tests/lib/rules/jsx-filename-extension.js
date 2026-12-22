@@ -63,6 +63,16 @@ ruleTester.run('jsx-filename-extension', rule, {
       options: [{ allow: 'as-needed' }],
     },
     {
+      filename: 'MyComponent.tsx',
+      code: withJSXElement,
+      options: [{ allow: 'as-needed', extensions: ['.jsx', '.tsx'] }],
+    },
+    {
+      filename: 'notAComponent.ts',
+      code: withoutJSX,
+      options: [{ allow: 'as-needed', extensions: ['.jsx', '.tsx'] }],
+    },
+    {
       filename: 'MyComponent.js',
       options: [{ extensions: ['.js', '.jsx'] }],
       code: withJSXElement,
@@ -123,6 +133,17 @@ ruleTester.run('jsx-filename-extension', rule, {
         {
           messageId: 'extensionOnlyForJSX',
           data: { ext: '.jsx' },
+        },
+      ],
+    },
+    {
+      filename: 'notAComponent.tsx',
+      code: withoutJSX,
+      options: [{ allow: 'as-needed', extensions: ['.jsx', '.tsx'] }],
+      errors: [
+        {
+          messageId: 'extensionOnlyForJSX',
+          data: { ext: '.tsx' },
         },
       ],
     },
