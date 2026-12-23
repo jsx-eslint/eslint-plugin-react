@@ -534,9 +534,40 @@ ruleTester.run('boolean-prop-naming', rule, {
       options: [{ rule: '^(is|has)[A-Z]([A-Za-z0-9]?)+' }],
       features: ['ts', 'no-ts-old', 'no-babel-old'],
     },
+    {
+      code: `
+        class Hello extends React.Component {
+          render() { return <div />; }
+        }
+        Hello.propTypes = {
+          empty: PropTypes.shape(),
+          custom: customValidator(),
+          nested: PropTypes.shape({ custom: customValidator() })
+        };
+      `,
+      options: [{ rule: '^(is|has)[A-Z]([A-Za-z0-9]?)+', validateNested: true }],
+    },
   ]),
 
   invalid: parsers.all([
+    {
+      code: `
+        class Hello extends React.Component {
+          render() { return <div />; }
+        }
+        Hello.propTypes = {
+          custom: customValidator(),
+          something: PropTypes.bool
+        };
+      `,
+      options: [{ rule: '^(is|has)[A-Z]([A-Za-z0-9]?)+', validateNested: true }],
+      errors: [
+        {
+          messageId: 'patternMismatch',
+          data: { propName: 'something', pattern: '^(is|has)[A-Z]([A-Za-z0-9]?)+' },
+        },
+      ],
+    },
     {
       // createReactClass components with PropTypes
       code: `
