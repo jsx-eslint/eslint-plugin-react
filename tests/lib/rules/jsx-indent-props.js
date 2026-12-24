@@ -902,5 +902,57 @@ ruleTester.run('jsx-indent-props', rule, {
         },
       ],
     },
+    {
+      code: `
+        <App
+              /* one */ foo
+        />
+      `,
+      output: `
+        <App
+          /* one */ foo
+        />
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndent',
+          data: {
+            needed: 10,
+            type: 'space',
+            characters: 'characters',
+            gotten: 14,
+          },
+          line: 3,
+        },
+      ],
+    },
+    {
+      code: `
+        <App
+          /* one
+               two */ foo
+        />
+      `,
+      output: `
+        <App
+          /* one
+          two */ foo
+        />
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndent',
+          data: {
+            needed: 10,
+            type: 'space',
+            characters: 'characters',
+            gotten: 15,
+          },
+          line: 4,
+        },
+      ],
+    },
   ]),
 });

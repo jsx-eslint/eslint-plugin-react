@@ -3130,6 +3130,58 @@ const Component = () => (
         },
       ],
     },
+    {
+      code: `
+        const a = (
+              /* one */ <div />
+        );
+      `,
+      output: `
+        const a = (
+          /* one */ <div />
+        );
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndent',
+          data: {
+            needed: 10,
+            type: 'space',
+            characters: 'characters',
+            gotten: 14,
+          },
+          line: 3,
+        },
+      ],
+    },
+    {
+      code: `
+        const a = (
+          /* one
+               two */ <div />
+        );
+      `,
+      output: `
+        const a = (
+          /* one
+          two */ <div />
+        );
+      `,
+      options: [2],
+      errors: [
+        {
+          messageId: 'wrongIndent',
+          data: {
+            needed: 10,
+            type: 'space',
+            characters: 'characters',
+            gotten: 15,
+          },
+          line: 4,
+        },
+      ],
+    },
     semver.satisfies(eslintVersion, '> 4') ? {
       code: `
         import React from 'react';
