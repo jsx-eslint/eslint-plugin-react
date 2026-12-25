@@ -227,6 +227,28 @@ ruleTester.run('require-default-props', rule, {
     },
     {
       code: `
+        function Hello({ name }) {
+          return <div>Hello {name}</div>;
+        }
+        Hello.propTypes = {
+          name: PropTypes.string
+        };
+      `,
+      options: [{ requireDefaultForOptional: false }],
+    },
+    {
+      code: `
+        function Hello(props) {
+          return <div>Hello {props.name}</div>;
+        }
+        Hello.propTypes = {
+          name: PropTypes.string
+        };
+      `,
+      options: [{ functions: 'defaultArguments', requireDefaultForOptional: false }],
+    },
+    {
+      code: `
         function Hello({ foo = 'asdf', bar }) {
           return <div>Hello {foo} and {bar}</div>;
         }
@@ -2741,6 +2763,47 @@ ruleTester.run('require-default-props', rule, {
         {
           messageId: 'shouldHaveDefault',
           data: { name: 'first-name' },
+        },
+      ],
+    },
+    {
+      code: `
+        class Hello extends React.Component {
+          render() {
+            return <div>{this.props.foo}{this.props.bar}</div>;
+          }
+        }
+        Hello.propTypes = {
+          foo: PropTypes.string.isRequired,
+          bar: PropTypes.string
+        };
+        Hello.defaultProps = {
+          foo: 'foo'
+        };
+      `,
+      options: [{ requireDefaultForOptional: false, forbidDefaultForRequired: true }],
+      errors: [
+        {
+          messageId: 'noDefaultWithRequired',
+          data: { name: 'foo' },
+        },
+      ],
+    },
+    {
+      code: `
+        function Hello({ foo = 'foo', bar }) {
+          return <div>{foo}{bar}</div>;
+        }
+        Hello.propTypes = {
+          foo: PropTypes.string.isRequired,
+          bar: PropTypes.string
+        };
+      `,
+      options: [{ functions: 'defaultArguments', requireDefaultForOptional: false }],
+      errors: [
+        {
+          messageId: 'noDefaultWithRequired',
+          data: { name: 'foo' },
         },
       ],
     },
