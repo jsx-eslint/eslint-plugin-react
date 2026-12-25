@@ -277,6 +277,23 @@ module.exports = [
 ];
 ```
 
+To limit both `flat.recommended` and `flat['jsx-runtime']` to specific `files`, keep them in separate config objects, with `flat['jsx-runtime']` last:
+
+```js
+const reactPlugin = require('eslint-plugin-react');
+
+const files = ['**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mtsx}'];
+
+module.exports = [
+  …
+  { files, ...reactPlugin.configs.flat.recommended },
+  { files, ...reactPlugin.configs.flat['jsx-runtime'] },
+  …
+];
+```
+
+**Note**: Do not spread both configs into the same object. The `rules` from `flat['jsx-runtime']` would replace the `rules` from `flat.recommended`, so none of the recommended rules would be enabled.
+
 ## List of supported rules
 
 <!-- begin auto-generated rules list -->
