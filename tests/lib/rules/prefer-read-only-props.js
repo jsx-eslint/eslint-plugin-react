@@ -278,6 +278,18 @@ ruleTester.run('prefer-read-only-props', rule, {
       `,
       features: ['ts', 'no-babel-old'],
     },
+    {
+      code: `
+        type Props = {
+          readonly name;
+          readonly age?;
+        }
+        const MyComponent = ({ name, age }: Props) => {
+          return <div>{name} {age}</div>;
+        };
+      `,
+      features: ['ts', 'no-babel-old'],
+    },
   ]),
 
   invalid: parsers.all([
@@ -713,6 +725,37 @@ ruleTester.run('prefer-read-only-props', rule, {
         {
           messageId: 'readOnlyProp',
           data: { name: 'lastName' },
+        },
+      ],
+    },
+    {
+      code: `
+        type Props = {
+          name;
+          age?;
+        }
+        const MyComponent = ({ name, age }: Props) => {
+          return <div>{name} {age}</div>;
+        };
+      `,
+      output: `
+        type Props = {
+          readonly name;
+          readonly age?;
+        }
+        const MyComponent = ({ name, age }: Props) => {
+          return <div>{name} {age}</div>;
+        };
+      `,
+      features: ['ts', 'no-babel-old'],
+      errors: [
+        {
+          messageId: 'readOnlyProp',
+          data: { name: 'name' },
+        },
+        {
+          messageId: 'readOnlyProp',
+          data: { name: 'age' },
         },
       ],
     },
