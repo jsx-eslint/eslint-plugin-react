@@ -202,6 +202,7 @@ NotAComponent.propTypes = {
 ```js
 ...
 "react/require-default-props": [<enabled>, {
+  "requireDefaultForOptional": <boolean>,
   "forbidDefaultForRequired": <boolean>,
   "classes": "defaultProps" | "ignore",
   "functions": "defaultProps" | "defaultArguments" | "ignore"
@@ -212,10 +213,30 @@ NotAComponent.propTypes = {
 ```
 
 - `enabled`: for enabling the rule. 0=off, 1=warn, 2=error. Defaults to 0.
+- `requireDefaultForOptional`: require a default value for optional props. Defaults to true.
 - `forbidDefaultForRequired`: optional boolean to forbid prop default for a required prop. Defaults to false.
 - `classes`: optional string to determine which strategy a class component uses for defaulting props. Defaults to "defaultProps".
 - `functions`: optional string to determine which strategy a functional component uses for defaulting props. Defaults to "defaultProps".
 - `ignoreFunctionalComponents`: optional boolean to ignore this rule for functional components. Defaults to false. Deprecated, use `functions` instead.
+
+### `requireDefaultForOptional`
+
+Set `requireDefaultForOptional` to `false` to allow optional props to be left
+undefined. This applies to both `defaultProps` and default arguments.
+
+To forbid defaults on required props while allowing optional props to omit them,
+use the following configuration.
+
+```json
+{
+  "rules": {
+    "react/require-default-props": ["error", {
+      "requireDefaultForOptional": false,
+      "forbidDefaultForRequired": true
+    }]
+  }
+}
+```
 
 ### `forbidDefaultForRequired`
 
