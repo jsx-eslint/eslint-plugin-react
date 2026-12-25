@@ -56,6 +56,13 @@ ruleTester.run('jsx-key', rule, {
     { code: 'Array.from([1, 2, 3], (x => {return <App key={x} />}));' },
     { code: 'Array.from([1, 2, 3], someFn);' },
     { code: 'Array.from([1, 2, 3]);' },
+    { code: 'function* rows(data) { for (const item of data) { yield <Row key={item.id} />; } }' },
+    { code: 'function* rows() { yield; yield* otherRows(); return <Row />; }' },
+    { code: 'React.Children.toArray((function* () { yield <Row />; })());' },
+    {
+      code: 'function* rows() { yield <><Row /></>; }',
+      features: ['fragment'],
+    },
     { code: '[1, 2, 3].foo(x => <App />);' },
     { code: 'var App = () => <div />;' },
     { code: '[1, 2, 3].map(function(x) { return; });' },
@@ -314,6 +321,25 @@ ruleTester.run('jsx-key', rule, {
     {
       code: 'Array.from([1, 2 ,3], (x => <App />));',
       errors: [{ messageId: 'missingIterKey' }],
+    },
+    {
+      code: 'function* rows(data) { for (const item of data) { yield (<Row item={item} />); } }',
+      errors: [{ messageId: 'missingIterKey' }],
+    },
+    {
+      code: 'function* rows() { yield show && <Row />; yield done ? <Done /> : <Row key="row" />; }',
+      errors: [{ messageId: 'missingIterKey' }, { messageId: 'missingIterKey' }],
+    },
+    {
+      code: 'function* rows() { yield <><Row /></>; }',
+      features: ['fragment'],
+      options: [{ checkFragmentShorthand: true }],
+      errors: [{ messageId: 'missingIterKeyUsePrag' }],
+    },
+    {
+      code: 'function* rows() { yield <Row {...props} key={id} />; }',
+      options: [{ checkKeyMustBeforeSpread: true }],
+      errors: [{ messageId: 'keyBeforeSpread' }],
     },
     {
       code: '[1, 2, 3]?.map(x => <BabelEslintApp />)',
