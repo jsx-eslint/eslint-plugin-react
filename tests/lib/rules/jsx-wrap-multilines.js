@@ -1603,6 +1603,66 @@ ruleTester.run('jsx-wrap-multilines', rule, {
     },
     {
       code: `
+        const header =
+          // shown on top
+          <div>
+            hello
+          </div>;
+      `,
+      output: `
+        const header = (
+          // shown on top
+          <div>
+            hello
+          </div>
+        );
+      `,
+      options: [{ declaration: 'parens-new-line' }],
+      errors: [{ messageId: 'missingParens' }],
+    },
+    {
+      code: `
+        const header = isLoading && // spinner
+          <div>
+            hello
+          </div>;
+      `,
+      output: `
+        const header = isLoading && ( // spinner
+          <div>
+            hello
+          </div>
+        );
+      `,
+      options: [{ logical: 'parens-new-line' }],
+      errors: [{ messageId: 'missingParens' }],
+    },
+    {
+      code: `
+        <Foo
+          header={
+            /* shown on top */
+            <div>
+              hello
+            </div>
+          }
+        />
+      `,
+      output: `
+        <Foo
+          header={(
+            /* shown on top */
+            <div>
+              hello
+            </div>
+          )}
+        />
+      `,
+      options: [{ prop: 'parens-new-line' }],
+      errors: [{ messageId: 'missingParens' }],
+    },
+    {
+      code: `
         export default () => <h1>
             <span>
                 hello
