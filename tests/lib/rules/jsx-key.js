@@ -56,9 +56,9 @@ ruleTester.run('jsx-key', rule, {
     { code: 'Array.from([1, 2, 3], (x => {return <App key={x} />}));' },
     { code: 'Array.from([1, 2, 3], someFn);' },
     { code: 'Array.from([1, 2, 3]);' },
-    { code: 'function* rows(data) { for (const item of data) { yield <Row key={item.id} />; } }' },
+    { code: 'function* rows(data) { for (const item of data) { yield (<Row key={item.id} />); } }' },
     { code: 'function* rows() { yield; yield* otherRows(); return <Row />; }' },
-    { code: 'React.Children.toArray((function* () { yield <Row />; })());' },
+    { code: 'React.Children.toArray((function* () { yield (<Row />); })());' },
     {
       code: 'function* rows() { yield <><Row /></>; }',
       features: ['fragment'],
@@ -334,10 +334,13 @@ ruleTester.run('jsx-key', rule, {
       code: 'function* rows() { yield <><Row /></>; }',
       features: ['fragment'],
       options: [{ checkFragmentShorthand: true }],
-      errors: [{ messageId: 'missingIterKeyUsePrag' }],
+      errors: [{
+        messageId: 'missingIterKeyUsePrag',
+        data: { reactPrag: 'React', fragPrag: 'Fragment' },
+      }],
     },
     {
-      code: 'function* rows() { yield <Row {...props} key={id} />; }',
+      code: 'function* rows() { yield (<Row {...props} key={id} />); }',
       options: [{ checkKeyMustBeforeSpread: true }],
       errors: [{ messageId: 'keyBeforeSpread' }],
     },
