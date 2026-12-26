@@ -6,8 +6,8 @@
 
 <!-- end auto-generated rule header -->
 
-Warn if an element that likely requires a `key` prop--namely, one present in an
-array literal or an arrow function expression.
+Warn when a JSX element is missing a `key` in an array literal, in the result of a
+`map` or `Array.from` callback, or in a value yielded by a generator.
 
 ## Rule Details
 
@@ -23,6 +23,14 @@ data.map(x => <Hello>{x}</Hello>);
 
 ```jsx
 Array.from([1, 2, 3], (x) => <Hello>{x}</Hello>);
+```
+
+```jsx
+function* rows(data) {
+  for (const item of data) {
+    yield <Row item={item} />;
+  }
+}
 ```
 
 ```jsx
@@ -43,6 +51,14 @@ data.map((x) => <Hello key={x.id}>{x}</Hello>);
 
 ```jsx
 Array.from([1, 2, 3], (x) => <Hello key={x}>{x}</Hello>);
+```
+
+```jsx
+function* rows(data) {
+  for (const item of data) {
+    yield <Row key={item.id} item={item} />;
+  }
+}
 ```
 
 ```jsx
