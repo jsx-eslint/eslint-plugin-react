@@ -147,6 +147,7 @@ ruleTester.run('no-unknown-property', rule, {
     { code: '<svg><clipPath transform-origin="center" /><linearGradient transform-origin="center" /><radialGradient transform-origin="center" /><pattern transform-origin="center" /></svg>' },
     { code: '<svg><symbol transform-origin="center" /><switch transform-origin="center"><a transform-origin="center"><image transform-origin="center" /><line transform-origin="center" /><polyline transform-origin="center" /></a><foreignObject transform-origin="center" /></switch></svg>' },
     { code: '<link as="audio">Audio content</link>' },
+    { code: '<video onResizeCapture={handler} />' },
     { code: '<video controlsList="nodownload" controls={this.controls} loop={true} muted={false} src={this.videoSrc} playsInline={true} onResize={this.onResize}></video>' },
     { code: '<audio controlsList="nodownload" controls={this.controls} crossOrigin="anonymous" disableRemotePlayback loop muted preload="none" src="something" onAbort={this.abort} onDurationChange={this.durationChange} onEmptied={this.emptied} onEnded={this.end} onError={this.error} onResize={this.onResize}></audio>' },
     { code: '<marker id={markerId} viewBox="0 0 2 2" refX="1" refY="1" markerWidth="1" markerHeight="1" orient="auto" />' },
@@ -481,6 +482,13 @@ ruleTester.run('no-unknown-property', rule, {
           },
         },
       ],
+    },
+    {
+      code: '<div onResizeCapture={handler} />',
+      errors: [{
+        messageId: 'invalidPropOnTag',
+        data: { name: 'onResizeCapture', tagName: 'div', allowedTags: 'video' },
+      }],
     },
     {
       code: '<div onAbort={this.abort} onDurationChange={this.durationChange} onEmptied={this.emptied} onEnded={this.end} onResize={this.resize} onError={this.error} />',
