@@ -163,6 +163,19 @@ new RuleTester({ parserOptions }).run('jsx-newline', rule, {
     {
       code: `
         <div>
+          <Header />
+
+          { /* keep this with the button */ }
+          <Button>
+            <Icon />
+          </Button>
+        </div>
+      `,
+      options: [{ prevent: true, allowMultilines: true }],
+    },
+    {
+      code: `
+        <div>
           {/* this does not have a newline */}
           <Icon f7='gear' />
           {/* neither does this */}
@@ -205,6 +218,22 @@ new RuleTester({ parserOptions }).run('jsx-newline', rule, {
     },
   ]),
   invalid: parsers.all([
+    {
+      code: `
+        <div>
+          {/* label */ label}
+          <Button />
+        </div>
+      `,
+      output: `
+        <div>
+          {/* label */ label}
+
+          <Button />
+        </div>
+      `,
+      errors: [{ messageId: 'require' }],
+    },
     {
       code: `
         <div>
