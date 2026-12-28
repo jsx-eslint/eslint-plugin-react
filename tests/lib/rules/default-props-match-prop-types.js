@@ -228,8 +228,40 @@ ruleTester.run('default-props-match-prop-types', rule, {
         });
       `,
     },
+    {
+      code: `
+        var Greeting = createReactClass({
+          render: function() {
+            return <div>Hello {this.props.foo}</div>;
+          },
+          propTypes: {
+            foo: React.PropTypes.string
+          },
+          getDefaultProps: function() {
+            return;
+          }
+        });
+      `,
+    },
 
     // ES6 class component
+    {
+      code: `
+        class Greeting extends React.Component {
+          static get propTypes() {
+            return {
+              foo: React.PropTypes.string
+            };
+          }
+          static get defaultProps() {
+            return;
+          }
+          render() {
+            return <h1>Hello, {this.props.foo}</h1>;
+          }
+        }
+      `,
+    },
     {
       code: `
         class Greeting extends React.Component {
