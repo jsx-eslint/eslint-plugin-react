@@ -582,6 +582,29 @@ ruleTester.run('no-typos', rule, {
         },
         shippedProposals: true,
       }),
+    },
+    {
+      code: `
+        class Greeting extends React.Component {
+          404() {}
+          render() {
+            return <div>Hello</div>;
+          }
+        }
+      `,
+      parserOptions,
+    },
+    {
+      code: `
+        import createReactClass from 'create-react-class'
+        const Greeting = createReactClass({
+          404: function() {},
+          render: function() {
+            return <div>Hello</div>;
+          }
+        });
+      `,
+      parserOptions,
     }
   )),
 
