@@ -1666,5 +1666,147 @@ ruleTester.run('function-component-definition', rule, {
       options: [{ namedComponents: ['function-declaration'] }],
       errors: [{ messageId: 'function-declaration' }],
     },
+    {
+      code: `
+        const Greeting = async ({ id }) => {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        };
+      `,
+      output: `
+        async function Greeting({ id }) {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        }
+      `,
+      options: [{ namedComponents: 'function-declaration' }],
+      errors: [{ messageId: 'function-declaration' }],
+    },
+    {
+      code: `
+        const Greeting = async function({ id }) {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        };
+      `,
+      output: `
+        async function Greeting({ id }) {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        }
+      `,
+      options: [{ namedComponents: 'function-declaration' }],
+      errors: [{ messageId: 'function-declaration' }],
+    },
+    {
+      code: `
+        async function Greeting({ id }) {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        }
+      `,
+      output: `
+        const Greeting = async ({ id }) => {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        }
+      `,
+      options: [{ namedComponents: 'arrow-function' }],
+      errors: [{ messageId: 'arrow-function' }],
+    },
+    {
+      code: `
+        async function Greeting({ id }) {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        }
+      `,
+      output: `
+        const Greeting = async function({ id }) {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        }
+      `,
+      options: [{ namedComponents: 'function-expression' }],
+      errors: [{ messageId: 'function-expression' }],
+    },
+    {
+      code: `
+        const Greeting = async ({ id }) => <p>Hello {await loadName(id)}</p>;
+      `,
+      output: `
+        async function Greeting({ id }) {
+  return <p>Hello {await loadName(id)}</p>
+}
+      `,
+      options: [{ namedComponents: 'function-declaration' }],
+      errors: [{ messageId: 'function-declaration' }],
+    },
+    {
+      code: `
+        function wrap() {
+          return async (props) => {
+            const user = await loadUser(props.id);
+            return <p>Hello {user}</p>;
+          };
+        }
+      `,
+      output: `
+        function wrap() {
+          return async function(props) {
+            const user = await loadUser(props.id);
+            return <p>Hello {user}</p>;
+          };
+        }
+      `,
+      options: [{ unnamedComponents: 'function-expression' }],
+      errors: [{ messageId: 'function-expression' }],
+    },
+    {
+      code: `
+        function wrap() {
+          return async function(props) {
+            const user = await loadUser(props.id);
+            return <p>Hello {user}</p>;
+          };
+        }
+      `,
+      output: `
+        function wrap() {
+          return async (props) => {
+            const user = await loadUser(props.id);
+            return <p>Hello {user}</p>;
+          };
+        }
+      `,
+      options: [{ unnamedComponents: 'arrow-function' }],
+      errors: [{ messageId: 'arrow-function' }],
+    },
+    {
+      code: `
+        export async function Greeting({ id }) {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        }
+      `,
+      features: ['no-ts-old'], // its range for an exported async function starts after `async`
+      options: [{ namedComponents: 'arrow-function' }],
+      errors: [
+        {
+          messageId: 'arrow-function',
+          suggestions: [
+            {
+              messageId: 'suggest-arrow-function',
+              output: `
+        export const Greeting = async ({ id }) => {
+          const name = await loadName();
+          return <p>Hello {name}</p>;
+        }
+      `,
+            },
+          ],
+        },
+      ],
+    },
   ]),
 });
