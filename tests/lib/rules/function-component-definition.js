@@ -450,6 +450,72 @@ ruleTester.run('function-component-definition', rule, {
   invalid: parsers.all([
     {
       code: `
+        function wrap() {
+          return (props) => {
+            const name = props.first;
+            return <p>Hello {name}</p>;
+          };
+        }
+      `,
+      output: `
+        function wrap() {
+          return function(props) {
+            const name = props.first;
+            return <p>Hello {name}</p>;
+          };
+        }
+      `,
+      options: [{ unnamedComponents: 'function-expression' }],
+      errors: [{ messageId: 'function-expression' }],
+    },
+    {
+      code: `
+        function wrap() {
+          return function({name}) {
+            return <p>Hello {name}</p>;
+          };
+        }
+      `,
+      output: `
+        function wrap() {
+          return ({name}) => {
+            return <p>Hello {name}</p>;
+          };
+        }
+      `,
+      options: [{ unnamedComponents: 'arrow-function' }],
+      errors: [{ messageId: 'arrow-function' }],
+    },
+    {
+      code: `
+        const Post = ({body}) => {
+          return <p>{body}</p>;
+        }
+      `,
+      output: `
+        function Post({body}) {
+          return <p>{body}</p>;
+        }
+      `,
+      options: [{ namedComponents: 'function-declaration' }],
+      errors: [{ messageId: 'function-declaration' }],
+    },
+    {
+      code: `
+        function Post({body}) {
+          return <p>{body}</p>;
+        }
+      `,
+      output: `
+        const Post = ({body}) => {
+          return <p>{body}</p>;
+        }
+      `,
+      options: [{ namedComponents: 'arrow-function' }],
+      errors: [{ messageId: 'arrow-function' }],
+    },
+    {
+      code: `
         export default memo(Item);
         function Item() {
           return <li />;
