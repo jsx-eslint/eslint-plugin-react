@@ -1209,6 +1209,38 @@ ruleTester.run('display-name', rule, {
       errors: [{ messageId: 'noDisplayName' }],
     },
     {
+      // https://github.com/jsx-eslint/eslint-plugin-react/issues/3192
+      code: `
+        import { forwardRef } from 'react'
+
+        const Example = forwardRef(({ children }, ref) => {
+          const props = children ? { testID: 'yes' } : { testID: 'no' }
+          return (
+            <View {...props} ref={ref}>
+              {children}
+            </View>
+          )
+        })
+      `,
+      errors: [{ messageId: 'noDisplayName', line: 4 }],
+    },
+    {
+      // https://github.com/jsx-eslint/eslint-plugin-react/issues/3192
+      code: `
+        import { forwardRef } from 'react'
+
+        const Example = forwardRef(({ children }, ref) => {
+          const style = children && { backgroundColor: 'blue' }
+          return (
+            <View style={style} ref={ref}>
+              {children}
+            </View>
+          )
+        })
+      `,
+      errors: [{ messageId: 'noDisplayName', line: 4 }],
+    },
+    {
     // Only trigger an error for the outer React.memo,
     // if the React version is not in the following range:
     // ^0.14.10 || ^15.7.0 || >= 16.12.0
