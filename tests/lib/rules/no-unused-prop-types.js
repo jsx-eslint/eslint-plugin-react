@@ -3950,6 +3950,17 @@ ruleTester.run('no-unused-prop-types', rule, {
     },
     {
       code: `
+        import { useCallback } from 'react';
+        type RenderParams = { label: string };
+        const Parent = () => {
+          const render = useCallback(({ label }: RenderParams) => <span>{label}</span>, []);
+          return <Child render={render} />;
+        };
+      `,
+      features: ['types'],
+    },
+    {
+      code: `
         type Props = {
           used: string;
         };
@@ -6754,6 +6765,20 @@ ruleTester.run('no-unused-prop-types', rule, {
         );
       `,
       features: ['ts', 'no-babel'],
+      errors: [
+        { message: '\'unused\' PropType is defined but prop is never used' },
+      ],
+    },
+    {
+      code: `
+        type Props = { title: string, unused: string };
+        type RenderParams = { label: string };
+        const Parent = ({ title }: Props) => {
+          const render = React.useCallback(({ label }: RenderParams) => <span>{label}</span>, []);
+          return <Child title={title} render={render} />;
+        };
+      `,
+      features: ['types'],
       errors: [
         { message: '\'unused\' PropType is defined but prop is never used' },
       ],
