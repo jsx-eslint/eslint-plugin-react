@@ -6785,6 +6785,24 @@ ruleTester.run('no-unused-prop-types', rule, {
     },
     {
       code: `
+        const Existing = () => <span />;
+        type LeafProps = { usedKey?: string; leafUnused?: boolean };
+        type OuterProps = { outerUnused?: number };
+        function Outer(props: OuterProps) {
+          const Leaf = React.memo(function Leaf({usedKey}: LeafProps) {
+            return <Existing key={usedKey} />;
+          });
+          return <Leaf usedKey="a" leafUnused />;
+        }
+      `,
+      features: ['types'],
+      errors: [
+        { message: '\'leafUnused\' PropType is defined but prop is never used' },
+        { message: '\'outerUnused\' PropType is defined but prop is never used' },
+      ],
+    },
+    {
+      code: `
         const Demo = React.memo(
           React.forwardRef(({ used }, ref) => {
             return <div ref={ref}>{used}</div>
