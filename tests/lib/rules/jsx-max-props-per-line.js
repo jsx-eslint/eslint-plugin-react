@@ -593,5 +593,28 @@ items={items}
         },
       ],
     },
+    {
+      code: '<App foo /* comment */ bar />',
+      output: `<App foo /* comment */
+bar />`,
+      errors: [
+        {
+          messageId: 'newLine',
+          data: { prop: 'bar' },
+        },
+      ],
+    },
+    {
+      code: '<App foo /* one */ bar /* two */ baz qux />',
+      output: `<App foo /* one */ bar /* two */
+baz qux />`,
+      options: [{ maximum: 2 }],
+      errors: [
+        {
+          messageId: 'newLine',
+          data: { prop: 'baz' },
+        },
+      ],
+    },
   ]),
 });
