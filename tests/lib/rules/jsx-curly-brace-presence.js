@@ -399,6 +399,40 @@ ruleTester.run('jsx-curly-brace-presence', rule, {
       `,
     },
     {
+      // unwrapping both would render "foo bar" instead of "foobar"
+      code: `
+        <App>
+          {'foo'}
+          {'bar'}
+        </App>
+      `,
+      options: ['never'],
+    },
+    {
+      code: `
+        <App>
+          {'foo'}
+
+          {\`bar\`}
+          {'baz'}
+        </App>
+      `,
+      options: [{ children: 'never' }],
+    },
+    {
+      code: `<App>{'foo'} {'bar'}</App>`,
+      options: ['never'],
+    },
+    {
+      code: `
+        <App>
+          {'foo'}
+          {bar}
+        </App>
+      `,
+      options: ['never'],
+    },
+    {
       code: `
         <MyComponent>
           <div>
@@ -671,44 +705,11 @@ ruleTester.run('jsx-curly-brace-presence', rule, {
         </MyComponent>
       `,
       options: [{ children: 'never' }],
-      features: ['no-default', 'no-ts-new', 'no-babel-new'], // TODO: FIXME: remove no-default and no-ts-new and fix
       errors: [
         { messageId: 'unnecessaryCurly', line: 3 },
         { messageId: 'unnecessaryCurly', line: 5 },
       ],
     },
-    semver.satisfies(eslintPkg.version, '^7.5.0') ? { // require('@babel/eslint-parser/package.json').peerDependencies.eslint
-      // TODO: figure out how to make all other parsers work this well
-      code: `
-        <MyComponent>
-          {'foo'}
-          <div>
-            {'bar'}
-          </div>
-          {'baz'}
-          {'some-complicated-exp'}
-        </MyComponent>
-      `,
-      options: [{ children: 'never' }],
-      parser: parsers['@BABEL_ESLINT'],
-      parserOptions: parsers.babelParserOptions({}, new Set()),
-      output: `
-        <MyComponent>
-          foo
-          <div>
-            bar
-          </div>
-          baz
-          some-complicated-exp
-        </MyComponent>
-      `,
-      errors: [
-        { messageId: 'unnecessaryCurly', line: 3 },
-        { messageId: 'unnecessaryCurly', line: 5 },
-        { messageId: 'unnecessaryCurly', line: 7 },
-        { messageId: 'unnecessaryCurly', line: 8 },
-      ],
-    } : [],
     {
       code: `<MyComponent prop='bar'>foo</MyComponent>`,
       options: [{ props: 'always' }],
